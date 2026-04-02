@@ -1,0 +1,3262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="LegalOS - AI-powered legal augmentation platform for SMEs and startups in the GCC. Contract review, board minutes, and compliance monitoring."
+    />
+    <meta property="og:title" content="LegalOS - Your AI General Counsel" />
+    <meta
+      property="og:description"
+      content="AI-powered legal clarity for SMEs and startups in Qatar, UAE, and Saudi Arabia."
+    />
+    <meta property="og:type" content="website" />
+    <title>LegalOS</title>
+    <link rel="icon" type="image/png" href="Assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========================================
+           CSS CUSTOM PROPERTIES
+        ======================================== */
+      :root {
+        --color-primary: #0f1c2e;
+        --color-gold: #c9a84c;
+        --color-gold-dark: #b08f3a;
+        --color-white: #ffffff;
+        --color-light-grey: #f4f6f9;
+        --color-text: #1a1a1a;
+        --color-text-muted: #6b7280;
+        --color-success: #10b981;
+        --color-warning: #f59e0b;
+        --color-danger: #ef4444;
+        --color-border: #e5e7eb;
+
+        --font-family: "Playfair Display", Georgia, serif;
+        --font-size-xs: 0.75rem;
+        --font-size-sm: 0.875rem;
+        --font-size-base: 1rem;
+        --font-size-lg: 1.125rem;
+        --font-size-xl: 1.25rem;
+        --font-size-2xl: 1.5rem;
+        --font-size-3xl: 1.875rem;
+        --font-size-4xl: 2.25rem;
+        --font-size-5xl: 3rem;
+        --font-size-6xl: 3.75rem;
+
+        --spacing-1: 0.25rem;
+        --spacing-2: 0.5rem;
+        --spacing-3: 0.75rem;
+        --spacing-4: 1rem;
+        --spacing-5: 1.25rem;
+        --spacing-6: 1.5rem;
+        --spacing-8: 2rem;
+        --spacing-10: 2.5rem;
+        --spacing-12: 3rem;
+        --spacing-16: 4rem;
+        --spacing-20: 5rem;
+        --spacing-24: 6rem;
+
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+        --radius-2xl: 1.5rem;
+
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-xl:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+        --transition-fast: 150ms ease;
+        --transition-base: 200ms ease;
+        --transition-slow: 300ms ease;
+      }
+
+      /* ========================================
+           CSS RESET & BASE STYLES
+        ======================================== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        font-family: var(--font-family);
+        font-size: var(--font-size-base);
+        line-height: 1.6;
+        color: var(--color-text);
+        background-color: var(--color-white);
+        overflow-x: hidden;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      ul,
+      ol {
+        list-style: none;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+
+      input {
+        font-family: inherit;
+      }
+
+      /* ========================================
+           UTILITY CLASSES
+        ======================================== */
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--spacing-6);
+      }
+
+      .section {
+        padding: var(--spacing-16) 0;
+      }
+
+      @media (min-width: 768px) {
+        .section {
+          padding: var(--spacing-24) 0;
+        }
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ========================================
+           TYPOGRAPHY
+        ======================================== */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--color-primary);
+      }
+
+      .section-label {
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-gold);
+        margin-bottom: var(--spacing-3);
+      }
+
+      .section-title {
+        font-size: var(--font-size-3xl);
+        margin-bottom: var(--spacing-4);
+      }
+
+      @media (min-width: 768px) {
+        .section-title {
+          font-size: var(--font-size-4xl);
+        }
+      }
+
+      .section-subtitle {
+        font-size: var(--font-size-lg);
+        color: var(--color-text-muted);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* ========================================
+           BUTTONS
+        ======================================== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-2);
+        padding: var(--spacing-3) var(--spacing-6);
+        font-size: var(--font-size-base);
+        font-weight: 600;
+        border-radius: var(--radius-md);
+        transition: all var(--transition-base);
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background-color: var(--color-gold);
+        color: var(--color-primary);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--color-gold-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-secondary {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+      }
+
+      .btn-secondary:hover {
+        background-color: #1a2d45;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-ghost {
+        background-color: transparent;
+        color: var(--color-primary);
+        border: 2px solid var(--color-primary);
+      }
+
+      .btn-ghost:hover {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+      }
+
+      .btn-lg {
+        padding: var(--spacing-4) var(--spacing-8);
+        font-size: var(--font-size-lg);
+      }
+
+      /* ========================================
+           NAVBAR
+        ======================================== */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--color-border);
+        transition: all var(--transition-base);
+      }
+
+      .navbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+      }
+
+      .navbar-logo {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-1);
+        font-size: var(--font-size-xl);
+        font-weight: 800;
+        color: var(--color-primary);
+      }
+
+      .navbar-logo .dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--color-gold);
+        border-radius: 50%;
+        margin-left: 2px;
+      }
+
+      .navbar-links {
+        display: none;
+        align-items: center;
+        gap: var(--spacing-8);
+      }
+
+      @media (min-width: 768px) {
+        .navbar-links {
+          display: flex;
+        }
+      }
+
+      .navbar-link {
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        color: var(--color-text-muted);
+        transition: color var(--transition-fast);
+      }
+
+      .navbar-link:hover {
+        color: var(--color-primary);
+      }
+
+      .navbar-cta {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .navbar-cta {
+          display: flex;
+        }
+      }
+
+      .navbar-hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: var(--spacing-2);
+      }
+
+      @media (min-width: 768px) {
+        .navbar-hamburger {
+          display: none;
+        }
+      }
+
+      .navbar-hamburger span {
+        width: 24px;
+        height: 2px;
+        background-color: var(--color-primary);
+        transition: all var(--transition-base);
+      }
+
+      .navbar-hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .navbar-hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .navbar-hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      .mobile-menu {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--color-white);
+        padding: var(--spacing-8);
+        transform: translateX(100%);
+        transition: transform var(--transition-slow);
+        z-index: 999;
+      }
+
+      .mobile-menu.active {
+        transform: translateX(0);
+      }
+
+      .mobile-menu-links {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-6);
+      }
+
+      .mobile-menu-link {
+        font-size: var(--font-size-xl);
+        font-weight: 600;
+        color: var(--color-primary);
+      }
+
+      .mobile-menu-cta {
+        margin-top: var(--spacing-8);
+      }
+
+      .mobile-menu-cta .btn {
+        width: 100%;
+      }
+
+      /* ========================================
+           HERO SECTION
+        ======================================== */
+      .hero {
+        padding-top: calc(72px + var(--spacing-12));
+        padding-bottom: var(--spacing-16);
+        background: linear-gradient(
+          135deg,
+          var(--color-light-grey) 0%,
+          var(--color-white) 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+
+      @media (min-width: 768px) {
+        .hero {
+          padding-top: calc(72px + var(--spacing-16));
+          padding-bottom: var(--spacing-24);
+        }
+      }
+
+      .hero-inner {
+        display: grid;
+        gap: var(--spacing-12);
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-inner {
+          grid-template-columns: 1fr 1fr;
+          gap: var(--spacing-16);
+        }
+      }
+
+      .hero-content {
+        order: 2;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-content {
+          order: 1;
+        }
+      }
+
+      .hero-headline {
+        font-size: var(--font-size-3xl);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: var(--spacing-6);
+        min-height: 2.4em;
+      }
+
+      @media (min-width: 768px) {
+        .hero-headline {
+          font-size: var(--font-size-5xl);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-headline {
+          font-size: var(--font-size-5xl);
+        }
+      }
+
+      .typewriter-text {
+        display: inline;
+      }
+
+      .typewriter-cursor {
+        display: inline-block;
+        width: 3px;
+        height: 1em;
+        background-color: var(--color-gold);
+        margin-left: 2px;
+        animation: blink 1s infinite;
+        vertical-align: text-bottom;
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .hero-subheadline {
+        font-size: var(--font-size-lg);
+        color: var(--color-text-muted);
+        margin-bottom: var(--spacing-8);
+        line-height: 1.7;
+      }
+
+      @media (min-width: 768px) {
+        .hero-subheadline {
+          font-size: var(--font-size-xl);
+        }
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+      }
+
+      @media (min-width: 480px) {
+        .hero-ctas {
+          flex-direction: row;
+        }
+      }
+
+      .hero-mockup {
+        order: 1;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-mockup {
+          order: 2;
+        }
+      }
+
+      .mockup-card {
+        background: var(--color-white);
+        /* border-radius: var(--radius-xl); */
+        box-shadow: var(--shadow-xl);
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+      }
+
+      .mockup-header {
+        background: var(--color-primary);
+        padding: var(--spacing-4) var(--spacing-6);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .mockup-header-title {
+        color: var(--color-white);
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+      }
+
+      .mockup-header-badge {
+        background: var(--color-gold);
+        color: var(--color-primary);
+        padding: var(--spacing-1) var(--spacing-3);
+        border-radius: var(--radius-sm);
+        font-size: var(--font-size-xs);
+        font-weight: 700;
+      }
+
+      .mockup-body {
+        padding: var(--spacing-6);
+      }
+
+      .mockup-contract {
+        font-size: var(--font-size-sm);
+        line-height: 1.8;
+        color: var(--color-text-muted);
+      }
+
+      .mockup-highlight {
+        display: inline;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-weight: 500;
+      }
+
+      .mockup-highlight.red {
+        background-color: rgba(239, 68, 68, 0.15);
+        color: var(--color-danger);
+        border-bottom: 2px solid var(--color-danger);
+      }
+
+      .mockup-highlight.yellow {
+        background-color: rgba(245, 158, 11, 0.15);
+        color: var(--color-warning);
+        border-bottom: 2px solid var(--color-warning);
+      }
+
+      .mockup-highlight.green {
+        background-color: rgba(16, 185, 129, 0.15);
+        color: var(--color-success);
+        border-bottom: 2px solid var(--color-success);
+      }
+
+      .mockup-scan-line {
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--color-gold),
+          transparent
+        );
+        margin: var(--spacing-4) 0;
+        animation: scan 2s infinite;
+      }
+
+      @keyframes scan {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scaleX(0.5);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleX(1);
+        }
+      }
+
+      .mockup-risk-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--color-danger);
+        padding: var(--spacing-2) var(--spacing-4);
+        border-radius: var(--radius-lg);
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        margin-top: var(--spacing-4);
+      }
+
+      /* ========================================
+           SOCIAL PROOF BAR
+        ======================================== */
+      .social-proof {
+        background-color: var(--color-light-grey);
+        padding: var(--spacing-8) 0;
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .social-proof-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-6);
+      }
+
+      @media (min-width: 768px) {
+        .social-proof-inner {
+          flex-direction: row;
+          justify-content: center;
+          gap: var(--spacing-12);
+        }
+      }
+
+      .social-proof-text {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+        font-weight: 500;
+      }
+
+      .social-proof-logos {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-6);
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .social-proof-logo {
+        background: var(--color-white);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        padding: var(--spacing-3) var(--spacing-5);
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* ========================================
+           PROBLEM SECTION (VS TABLE)
+        ======================================== */
+      .problem {
+        background-color: var(--color-white);
+      }
+
+      .problem-table-wrapper {
+        overflow-x: auto;
+        margin-top: var(--spacing-10);
+      }
+
+      .problem-table {
+        width: 100%;
+        min-width: 600px;
+        border-collapse: collapse;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .problem-table th,
+      .problem-table td {
+        padding: var(--spacing-4) var(--spacing-5);
+        text-align: left;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .problem-table th {
+        font-size: var(--font-size-sm);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .problem-table th:first-child {
+        background-color: var(--color-light-grey);
+        color: var(--color-text-muted);
+      }
+
+      .problem-table th.traditional {
+        background-color: rgba(239, 68, 68, 0.1);
+        color: var(--color-danger);
+        position: relative;
+      }
+
+      .problem-table th.legalos {
+        background-color: rgba(16, 185, 129, 0.1);
+        color: var(--color-success);
+      }
+
+      .problem-table td:first-child {
+        font-weight: 600;
+        color: var(--color-primary);
+        background-color: var(--color-light-grey);
+      }
+
+      .problem-table td.traditional {
+        color: var(--color-danger);
+        background-color: rgba(239, 68, 68, 0.03);
+      }
+
+      .problem-table td.legalos {
+        color: var(--color-success);
+        font-weight: 500;
+        background-color: rgba(16, 185, 129, 0.03);
+      }
+
+      .problem-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .you-are-here {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        background: var(--color-danger);
+        color: var(--color-white);
+        padding: var(--spacing-1) var(--spacing-3);
+        border-radius: var(--radius-sm);
+        font-size: var(--font-size-xs);
+        font-weight: 700;
+        margin-left: var(--spacing-2);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+
+      /* ========================================
+           HOW IT WORKS
+        ======================================== */
+      .how-it-works {
+        background-color: var(--color-light-grey);
+      }
+
+      .steps {
+        display: grid;
+        gap: var(--spacing-8);
+        margin-top: var(--spacing-12);
+        position: relative;
+      }
+
+      @media (min-width: 768px) {
+        .steps {
+          grid-template-columns: repeat(3, 1fr);
+          gap: var(--spacing-12);
+        }
+      }
+
+      .steps::before {
+        content: "";
+        position: absolute;
+        top: 40px;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--color-gold) 0,
+          var(--color-gold) 8px,
+          transparent 8px,
+          transparent 16px
+        );
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .steps::before {
+          display: block;
+        }
+      }
+
+      .step {
+        text-align: center;
+        position: relative;
+      }
+
+      .step-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--color-white);
+        border: 3px solid var(--color-gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto var(--spacing-6);
+        position: relative;
+        z-index: 1;
+      }
+
+      .step-number {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 28px;
+        height: 28px;
+        background: var(--color-gold);
+        color: var(--color-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--font-size-sm);
+        font-weight: 700;
+      }
+
+      .step-title {
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+        margin-bottom: var(--spacing-3);
+      }
+
+      .step-description {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-base);
+      }
+
+      /* ========================================
+           DEMO SECTION
+        ======================================== */
+      .demo {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+      }
+
+      .demo .section-label {
+        color: var(--color-gold);
+      }
+
+      .demo .section-title {
+        color: var(--color-white);
+      }
+
+      .demo .section-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .demo-widget {
+        background: var(--color-white);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+        margin-top: var(--spacing-12);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .demo-widget-header {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: var(--spacing-4) var(--spacing-6);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-3);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .demo-widget-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+
+      .demo-widget-dot.red {
+        background: #ff5f57;
+      }
+      .demo-widget-dot.yellow {
+        background: #febc2e;
+      }
+      .demo-widget-dot.green {
+        background: #28c840;
+      }
+
+      .demo-widget-title {
+        margin-left: var(--spacing-4);
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.8);
+        font-family: "SF Mono", "Monaco", "Consolas", monospace;
+      }
+
+      .demo-widget-body {
+        display: grid;
+        grid-template-columns: 1fr;
+        min-height: 550px;
+      }
+
+      @media (min-width: 768px) {
+        .demo-widget-body {
+          grid-template-columns: 55% 45%;
+        }
+      }
+
+      .demo-contract-panel {
+        padding: var(--spacing-6);
+        background: var(--color-white);
+        overflow-y: auto;
+        max-height: 550px;
+        border-right: 1px solid var(--color-border);
+      }
+
+      .demo-contract-title {
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        color: var(--color-text-muted);
+        margin-bottom: var(--spacing-4);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding-bottom: var(--spacing-3);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .demo-contract-title svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .demo-contract-text {
+        font-size: var(--font-size-sm);
+        line-height: 1.8;
+        color: var(--color-text);
+      }
+
+      .demo-clause {
+        padding: var(--spacing-3) var(--spacing-4);
+        margin: var(--spacing-3) 0;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border-left: 4px solid transparent;
+        background: var(--color-light-grey);
+      }
+
+      .demo-clause:hover {
+        background-color: #eef1f6;
+        transform: translateX(2px);
+      }
+
+      .demo-clause.active {
+        background-color: #e8ecf3;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .demo-clause.high-risk {
+        border-left-color: var(--color-danger);
+      }
+
+      .demo-clause.medium-risk {
+        border-left-color: var(--color-warning);
+      }
+
+      .demo-clause.low-risk {
+        border-left-color: var(--color-success);
+      }
+
+      .demo-clause-label {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        padding: var(--spacing-1) var(--spacing-3);
+        border-radius: var(--radius-sm);
+        margin-top: var(--spacing-2);
+      }
+
+      .demo-clause-label svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .demo-clause-label.high-risk {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--color-danger);
+      }
+
+      .demo-clause-label.medium-risk {
+        background: rgba(245, 158, 11, 0.1);
+        color: #b45309;
+      }
+
+      .demo-clause-label.low-risk {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--color-success);
+      }
+
+      .demo-report-panel {
+        padding: var(--spacing-6);
+        background: #f8fafc;
+        overflow-y: auto;
+        max-height: 550px;
+      }
+
+      .demo-report-title {
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        color: var(--color-text-muted);
+        margin-bottom: var(--spacing-5);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding-bottom: var(--spacing-3);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .demo-risk-score {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-4);
+        background: var(--color-white);
+        padding: var(--spacing-4) var(--spacing-5);
+        border-radius: var(--radius-lg);
+        margin-bottom: var(--spacing-5);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--color-border);
+      }
+
+      .demo-risk-score-value {
+        font-size: var(--font-size-2xl);
+        font-weight: 800;
+        color: var(--color-danger);
+        font-family: "SF Mono", "Monaco", "Consolas", monospace;
+      }
+
+      .demo-risk-score-label {
+        font-size: var(--font-size-xs);
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+      }
+
+      .demo-risk-score-bar {
+        flex: 1;
+        height: 6px;
+        background: var(--color-border);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .demo-risk-score-fill {
+        height: 100%;
+        width: 72%;
+        background: linear-gradient(
+          90deg,
+          var(--color-warning),
+          var(--color-danger)
+        );
+        border-radius: 3px;
+      }
+
+      .demo-flagged-clauses {
+        margin-bottom: var(--spacing-5);
+      }
+
+      .demo-flagged-title {
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        color: var(--color-text-muted);
+        margin-bottom: var(--spacing-3);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .demo-flagged-item {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-3);
+        padding: var(--spacing-3);
+        background: var(--color-white);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--spacing-2);
+        font-size: var(--font-size-sm);
+        border: 1px solid var(--color-border);
+        transition: all var(--transition-fast);
+      }
+
+      .demo-flagged-item:hover {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .demo-flagged-icon {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+      }
+
+      .demo-flagged-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .demo-flagged-text {
+        flex: 1;
+      }
+
+      .demo-flagged-text strong {
+        display: block;
+        color: var(--color-primary);
+        margin-bottom: 2px;
+        font-size: var(--font-size-sm);
+      }
+
+      .demo-flagged-text span {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-xs);
+      }
+
+      .demo-selected-clause {
+        background: var(--color-white);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-5);
+        display: none;
+        border: 1px solid var(--color-border);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+
+      .demo-selected-clause.active {
+        display: block;
+      }
+
+      .demo-selected-header {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-3);
+        margin-bottom: var(--spacing-3);
+      }
+
+      .demo-selected-badge {
+        padding: var(--spacing-1) var(--spacing-3);
+        border-radius: var(--radius-sm);
+        font-size: var(--font-size-xs);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .demo-selected-badge.high-risk {
+        background: var(--color-danger);
+        color: white;
+      }
+
+      .demo-selected-badge.medium-risk {
+        background: var(--color-warning);
+        color: white;
+      }
+
+      .demo-selected-badge.low-risk {
+        background: var(--color-success);
+        color: white;
+      }
+
+      .demo-selected-title {
+        font-weight: 600;
+        color: var(--color-primary);
+        font-size: var(--font-size-base);
+      }
+
+      .demo-selected-explanation {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+        margin-bottom: var(--spacing-4);
+        line-height: 1.6;
+      }
+
+      .demo-rewrite {
+        border-top: 1px solid var(--color-border);
+        padding-top: var(--spacing-4);
+      }
+
+      .demo-rewrite-label {
+        font-size: var(--font-size-xs);
+        font-weight: 700;
+        color: var(--color-gold);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: var(--spacing-3);
+      }
+
+      .demo-rewrite-before,
+      .demo-rewrite-after {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-3);
+        border-radius: var(--radius-sm);
+        margin-bottom: var(--spacing-2);
+        font-family: "SF Mono", "Monaco", "Consolas", monospace;
+        line-height: 1.5;
+      }
+
+      .demo-rewrite-before {
+        background: rgba(239, 68, 68, 0.08);
+        text-decoration: line-through;
+        color: var(--color-text-muted);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+
+      .demo-rewrite-after {
+        background: rgba(16, 185, 129, 0.08);
+        color: #047857;
+        font-weight: 500;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+      }
+
+      .demo-cta {
+        text-align: center;
+        padding: var(--spacing-6) var(--spacing-8);
+        border-top: 1px solid var(--color-border);
+        background: var(--color-white);
+      }
+
+      /* ========================================
+           BENCHMARK SECTION
+        ======================================== */
+      .benchmark {
+        background-color: var(--color-light-grey);
+      }
+
+      .benchmark-card {
+        background: var(--color-white);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        margin-top: var(--spacing-10);
+      }
+
+      .benchmark-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .benchmark-table th,
+      .benchmark-table td {
+        padding: var(--spacing-4) var(--spacing-5);
+        text-align: left;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .benchmark-table th {
+        background: var(--color-primary);
+        color: var(--color-white);
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+      }
+
+      .benchmark-table th:first-child {
+        background: var(--color-light-grey);
+        color: var(--color-text-muted);
+      }
+
+      .benchmark-table td:first-child {
+        font-weight: 600;
+        color: var(--color-primary);
+        background: var(--color-light-grey);
+      }
+
+      .benchmark-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .benchmark-table .winner {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--color-success);
+        font-weight: 600;
+      }
+
+      .benchmark-table td svg {
+        vertical-align: middle;
+        display: inline-block;
+      }
+
+      .benchmark-table .winner svg {
+        margin-right: 4px;
+      }
+
+      .benchmark-footnote {
+        padding: var(--spacing-4) var(--spacing-6);
+        background: var(--color-light-grey);
+        font-size: var(--font-size-xs);
+        color: var(--color-text-muted);
+        font-style: italic;
+      }
+
+      /* ========================================
+           FEATURES GRID
+        ======================================== */
+      .features {
+        background-color: var(--color-white);
+      }
+
+      .features-grid {
+        display: grid;
+        gap: var(--spacing-8);
+        margin-top: var(--spacing-12);
+      }
+
+      @media (min-width: 768px) {
+        .features-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .feature-card {
+        background: var(--color-light-grey);
+        padding: var(--spacing-8);
+        border-radius: var(--radius-xl);
+        transition: all var(--transition-base);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .feature-icon {
+        width: 64px;
+        height: 64px;
+        background: var(--color-white);
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: var(--spacing-5);
+        border: 2px solid var(--color-gold);
+      }
+
+      .feature-title {
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+        margin-bottom: var(--spacing-3);
+      }
+
+      .feature-description {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-base);
+        line-height: 1.7;
+      }
+
+      /* ========================================
+           PRICING
+        ======================================== */
+      .pricing {
+        background: linear-gradient(
+          135deg,
+          var(--color-light-grey) 0%,
+          var(--color-white) 100%
+        );
+      }
+
+      .pricing-grid {
+        display: grid;
+        gap: var(--spacing-8);
+        margin-top: var(--spacing-12);
+      }
+
+      @media (min-width: 768px) {
+        .pricing-grid {
+          grid-template-columns: repeat(3, 1fr);
+          align-items: start;
+        }
+      }
+
+      .pricing-card {
+        background: var(--color-white);
+        border-radius: var(--radius-xl);
+        padding: var(--spacing-8);
+        box-shadow: var(--shadow-md);
+        position: relative;
+        transition: all var(--transition-base);
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .pricing-card.popular {
+        border: 2px solid var(--color-gold);
+        transform: scale(1.02);
+      }
+
+      .pricing-card.popular:hover {
+        transform: scale(1.02) translateY(-4px);
+      }
+
+      .pricing-badge {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--color-gold);
+        color: var(--color-primary);
+        padding: var(--spacing-1) var(--spacing-4);
+        border-radius: var(--radius-lg);
+        font-size: var(--font-size-xs);
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .pricing-name {
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+        color: var(--color-primary);
+        margin-bottom: var(--spacing-2);
+      }
+
+      .pricing-tagline {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+        margin-bottom: var(--spacing-6);
+      }
+
+      .pricing-price {
+        margin-bottom: var(--spacing-6);
+      }
+
+      .pricing-amount {
+        font-size: var(--font-size-4xl);
+        font-weight: 800;
+        color: var(--color-primary);
+      }
+
+      .pricing-period {
+        font-size: var(--font-size-base);
+        color: var(--color-text-muted);
+      }
+
+      .pricing-features {
+        margin-bottom: var(--spacing-8);
+      }
+
+      .pricing-feature {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-3);
+        padding: var(--spacing-2) 0;
+        font-size: var(--font-size-sm);
+        color: var(--color-text);
+      }
+
+      .pricing-feature-icon {
+        color: var(--color-success);
+        font-size: var(--font-size-lg);
+      }
+
+      .pricing-card .btn {
+        width: 100%;
+      }
+
+      /* ========================================
+           FOUNDER SECTION
+        ======================================== */
+      .founder {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+      }
+
+      .founder .section-label {
+        color: var(--color-gold);
+      }
+
+      .founder .section-title {
+        color: var(--color-white);
+      }
+
+      .founder-content {
+        display: grid;
+        gap: var(--spacing-10);
+        align-items: center;
+        margin-top: var(--spacing-10);
+      }
+
+      @media (min-width: 768px) {
+        .founder-content {
+          grid-template-columns: 2fr 1fr;
+        }
+      }
+
+      .founder-text {
+        font-size: var(--font-size-lg);
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .founder-card {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: var(--radius-xl);
+        padding: var(--spacing-6);
+        text-align: center;
+      }
+
+      .founder-logo {
+        width: 120px;
+        height: auto;
+        margin: 0 auto var(--spacing-4);
+        background: var(--color-white);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-3);
+      }
+
+      .founder-logo img {
+        width: 100%;
+        height: auto;
+      }
+
+      .founder-avatar {
+        width: 80px;
+        height: 80px;
+        background: var(--color-gold);
+        border-radius: 50%;
+        margin: 0 auto var(--spacing-4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--color-primary);
+      }
+
+      .founder-name {
+        color: var(--color-white);
+        font-size: var(--font-size-lg);
+        font-weight: 700;
+        margin-bottom: var(--spacing-2);
+      }
+
+      .founder-location {
+        font-size: var(--font-size-sm);
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* ========================================
+           FINAL CTA
+        ======================================== */
+      .final-cta {
+        background: linear-gradient(135deg, var(--color-gold) 0%, #d4b65d 100%);
+        padding: var(--spacing-16) 0;
+      }
+
+      @media (min-width: 768px) {
+        .final-cta {
+          padding: var(--spacing-20) 0;
+        }
+      }
+
+      .final-cta-content {
+        text-align: center;
+      }
+
+      .final-cta-headline {
+        font-size: var(--font-size-3xl);
+        font-weight: 800;
+        color: var(--color-primary);
+        margin-bottom: var(--spacing-4);
+      }
+
+      @media (min-width: 768px) {
+        .final-cta-headline {
+          font-size: var(--font-size-4xl);
+        }
+      }
+
+      .final-cta-subheadline {
+        font-size: var(--font-size-lg);
+        color: var(--color-primary);
+        opacity: 0.8;
+        margin-bottom: var(--spacing-8);
+      }
+
+      .final-cta .btn-secondary {
+        font-size: var(--font-size-lg);
+        padding: var(--spacing-5) var(--spacing-10);
+      }
+
+      /* ========================================
+           FOOTER
+        ======================================== */
+      .footer {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+        padding: var(--spacing-12) 0 var(--spacing-8);
+      }
+
+      .footer-inner {
+        display: grid;
+        gap: var(--spacing-8);
+        margin-bottom: var(--spacing-10);
+      }
+
+      @media (min-width: 768px) {
+        .footer-inner {
+          grid-template-columns: 2fr 1fr 1fr;
+        }
+      }
+
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-1);
+        font-size: var(--font-size-xl);
+        font-weight: 800;
+        margin-bottom: var(--spacing-4);
+      }
+
+      .footer-logo .dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--color-gold);
+        border-radius: 50%;
+      }
+
+      .footer-tagline {
+        font-size: var(--font-size-sm);
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 300px;
+      }
+
+      .footer-links-title {
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: var(--spacing-4);
+        color: var(--color-gold);
+      }
+
+      .footer-links a {
+        display: block;
+        font-size: var(--font-size-sm);
+        color: rgba(255, 255, 255, 0.7);
+        padding: var(--spacing-2) 0;
+        transition: color var(--transition-fast);
+      }
+
+      .footer-links a:hover {
+        color: var(--color-white);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: var(--spacing-6);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+      }
+
+      @media (min-width: 768px) {
+        .footer-bottom {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+      }
+
+      .footer-disclaimer {
+        font-size: var(--font-size-xs);
+        color: rgba(255, 255, 255, 0.5);
+        max-width: 500px;
+      }
+
+      .footer-copyright {
+        font-size: var(--font-size-sm);
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* ========================================
+           MODAL
+        ======================================== */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(15, 28, 46, 0.8);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--spacing-6);
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all var(--transition-base);
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal {
+        background: var(--color-white);
+        border-radius: var(--radius-xl);
+        padding: var(--spacing-8);
+        max-width: 440px;
+        width: 100%;
+        position: relative;
+        transform: scale(0.9) translateY(20px);
+        transition: transform var(--transition-base);
+      }
+
+      .modal-overlay.active .modal {
+        transform: scale(1) translateY(0);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: var(--spacing-4);
+        right: var(--spacing-4);
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--font-size-xl);
+        color: var(--color-text-muted);
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+      }
+
+      .modal-close:hover {
+        background: var(--color-light-grey);
+        color: var(--color-primary);
+      }
+
+      .modal-title {
+        font-size: var(--font-size-2xl);
+        font-weight: 700;
+        margin-bottom: var(--spacing-2);
+      }
+
+      .modal-subtitle {
+        font-size: var(--font-size-base);
+        color: var(--color-text-muted);
+        margin-bottom: var(--spacing-6);
+      }
+
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+      }
+
+      .modal-input {
+        width: 100%;
+        padding: var(--spacing-4);
+        border: 2px solid var(--color-border);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-base);
+        transition: border-color var(--transition-fast);
+      }
+
+      .modal-input:focus {
+        outline: none;
+        border-color: var(--color-gold);
+      }
+
+      .modal-input::placeholder {
+        color: var(--color-text-muted);
+      }
+
+      .modal-submit {
+        width: 100%;
+      }
+
+      .modal-note {
+        font-size: var(--font-size-xs);
+        color: var(--color-text-muted);
+        text-align: center;
+        margin-top: var(--spacing-4);
+      }
+
+      .modal-success {
+        text-align: center;
+        padding: var(--spacing-6) 0;
+        display: none;
+      }
+
+      .modal-success.active {
+        display: block;
+      }
+
+      .modal-success-icon {
+        width: 64px;
+        height: 64px;
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--color-success);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto var(--spacing-4);
+      }
+
+      .modal-success-title {
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+        color: var(--color-primary);
+        margin-bottom: var(--spacing-2);
+      }
+
+      .modal-success-text {
+        color: var(--color-text-muted);
+      }
+
+      .modal-form-content.hidden {
+        display: none;
+      }
+      .logo {
+        border-radius: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========================================
+         NAVBAR
+    ======================================== -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <div class="navbar-inner">
+          <a href="#" class="navbar-logo"> LegalOS<span class="dot"></span> </a>
+
+          <div class="navbar-links">
+            <a href="#product" class="navbar-link">Product</a>
+            <a href="#pricing" class="navbar-link">Pricing</a>
+            <a href="#about" class="navbar-link">About</a>
+          </div>
+
+          <div class="navbar-cta">
+            <button class="btn btn-primary" id="navCta">
+              Request Early Access
+            </button>
+          </div>
+
+          <button
+            class="navbar-hamburger"
+            id="hamburger"
+            aria-label="Toggle menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-links">
+        <a href="#product" class="mobile-menu-link">Product</a>
+        <a href="#pricing" class="mobile-menu-link">Pricing</a>
+        <a href="#about" class="mobile-menu-link">About</a>
+      </div>
+      <div class="mobile-menu-cta">
+        <button class="btn btn-primary" id="mobileCta">
+          Request Early Access
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================
+         HERO SECTION
+    ======================================== -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <h1 class="hero-headline">
+              <span class="typewriter-text" id="typewriter"></span
+              ><span class="typewriter-cursor"></span>
+            </h1>
+            <p class="hero-subheadline">
+              LegalOS audits contracts, takes board minutes, and monitors
+              compliance, so your team can focus on building the business, not
+              reading fine print.
+            </p>
+            <div class="hero-ctas">
+              <a href="#demo" class="btn btn-primary btn-lg">See a Live Demo</a>
+              <button class="btn btn-ghost btn-lg" id="talkToFounder">
+                Talk to a Founder
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-mockup fade-in">
+            <div class="mockup-card">
+              <div class="mockup-header">
+                <span class="mockup-header-title">Contract Analysis</span>
+                <span class="mockup-header-badge">SCANNING</span>
+              </div>
+              <div class="mockup-body">
+                <div class="mockup-contract">
+                  <p>Section 4.2: Liability</p>
+                  <p style="margin: 8px 0">
+                    The Contractor shall be liable for all damages, whether
+                    direct, indirect, or consequential, arising from
+                    <span class="mockup-highlight red"
+                      >any breach of this Agreement without limitation</span
+                    >. Payment shall be rendered within
+                    <span class="mockup-highlight yellow">sixty (60) days</span>
+                    of invoice receipt. All
+                    <span class="mockup-highlight green"
+                      >confidential information shall remain protected</span
+                    >
+                    for a period of five years.
+                  </p>
+                  <div class="mockup-scan-line"></div>
+                  <p style="font-size: 0.75rem; color: #6b7280">
+                    Analyzing against your Company Playbook...
+                  </p>
+                </div>
+                <div class="mockup-risk-badge">
+                  <span>Risk Score: 7.2/10</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         SOCIAL PROOF BAR
+    ======================================== -->
+    <section class="social-proof">
+      <div class="container">
+        <div class="social-proof-inner">
+          <p class="social-proof-text">
+            Trusted by founders in Qatar, UAE & Saudi Arabia
+          </p>
+          <div class="social-proof-logos">
+            <div class="social-proof-logo">Tech Startup</div>
+            <div class="social-proof-logo">Law Firm</div>
+            <div class="social-proof-logo">Trading Co.</div>
+            <div class="social-proof-logo">FinTech</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         PROBLEM SECTION
+    ======================================== -->
+    <section class="problem section" id="product">
+      <div class="container">
+        <div class="text-center fade-in">
+          <p class="section-label">The Problem</p>
+          <h2 class="section-title">What Legal Actually Costs You</h2>
+          <p class="section-subtitle">
+            Most SMEs either overpay for legal counsel or skip it entirely. Both
+            options hurt your business.
+          </p>
+        </div>
+
+        <div class="problem-table-wrapper fade-in">
+          <table class="problem-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th class="traditional">
+                  Traditional Legal Department
+                  <span class="you-are-here">You Are Here</span>
+                </th>
+                <th class="legalos">LegalOS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Contract Review</td>
+                <td class="traditional">2–5 days, $500–$2,000/contract</td>
+                <td class="legalos">30 seconds, included</td>
+              </tr>
+              <tr>
+                <td>Board Minutes</td>
+                <td class="traditional">Junior associate, 3 hours</td>
+                <td class="legalos">Auto-generated from transcript</td>
+              </tr>
+              <tr>
+                <td>Compliance Alerts</td>
+                <td class="traditional">Quarterly external counsel</td>
+                <td class="legalos">Real-time monitoring</td>
+              </tr>
+              <tr>
+                <td>Annual Cost</td>
+                <td class="traditional">$200,000–$500,000+</td>
+                <td class="legalos">From $199/month</td>
+              </tr>
+              <tr>
+                <td>Response Time</td>
+                <td class="traditional">Days</td>
+                <td class="legalos">Instant</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         HOW IT WORKS
+    ======================================== -->
+    <section class="how-it-works section">
+      <div class="container">
+        <div class="text-center fade-in">
+          <p class="section-label">How It Works</p>
+          <h2 class="section-title">Three Steps to Legal Clarity</h2>
+          <p class="section-subtitle">
+            From upload to actionable insights in under a minute.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step fade-in">
+            <div class="step-icon">
+              <span class="step-number">1</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="38"
+                height="38"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-42.34-77.66a8,8,0,0,1-11.32,11.32L136,139.31V184a8,8,0,0,1-16,0V139.31l-10.34,10.35a8,8,0,0,1-11.32-11.32l24-24a8,8,0,0,1,11.32,0Z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Upload</h3>
+            <p class="step-description">
+              Drop your contract PDF or audio transcript. We support all major
+              document formats and meeting recordings.
+            </p>
+          </div>
+
+          <div class="step fade-in">
+            <div class="step-icon">
+              <span class="step-number">2</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="38"
+                height="38"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-45.54-48.85a36.05,36.05,0,1,0-11.31,11.31l11.19,11.2a8,8,0,0,0,11.32-11.32ZM104,148a20,20,0,1,1,20,20A20,20,0,0,1,104,148Z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Analyze</h3>
+            <p class="step-description">
+              Our AI cross-references your Company Playbook & GCC law to
+              identify risks, missing clauses, and compliance gaps.
+            </p>
+          </div>
+
+          <div class="step fade-in">
+            <div class="step-icon">
+              <span class="step-number">3</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="38"
+                height="38"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M160.22,24V8a8,8,0,0,1,16,0V24a8,8,0,0,1-16,0ZM196.1,41a7.91,7.91,0,0,0,4.17,1.17,8,8,0,0,0,6.84-3.83l8-13.11a8,8,0,0,0-13.68-8.33l-8,13.1A8,8,0,0,0,196.1,41Zm47.51,12.59a8,8,0,0,0-10.08-5.16l-15.06,4.85a8,8,0,0,0,2.46,15.62,8.15,8.15,0,0,0,2.46-.39l15.05-4.85A8,8,0,0,0,243.61,53.55ZM217,97.58a80.22,80.22,0,0,1-10.22,94c-.34,1.73-.72,3.46-1.19,5.18A80.17,80.17,0,0,1,58.77,216L23.5,155a26,26,0,0,1,19.24-38.79l-3-5.2a26,26,0,0,1,19.2-38.78L58.24,71A26,26,0,0,1,95.47,36.53,26.06,26.06,0,0,1,140.3,37l12.26,21.2A26.07,26.07,0,0,1,195.81,61ZM109.07,55l0,0h0l25,43.17a26,26,0,0,1,17.33-10L126.42,45a10,10,0,1,0-17.35,10ZM72.12,63l6.46,11.17a26.05,26.05,0,0,1,17.32-10L89.45,53A10,10,0,1,0,72.12,63Zm111.54,81-20.22-35a10,10,0,0,0-17.74,9.25L158.3,140a8,8,0,0,1-13.87,8l-36.5-63A10,10,0,1,0,90.58,95l26.05,45a8,8,0,0,1-13.87,8L71,93h0l0,0a10,10,0,0,0-17.33,10l35.22,61A8,8,0,0,1,75,172L54.72,137a10,10,0,0,0-17.34,10l35.27,61a64.12,64.12,0,0,0,117.42-15.44A63.52,63.52,0,0,0,183.66,144Zm19.41-38.42L181.93,69A10,10,0,0,0,164.55,79l33,57.05A80.2,80.2,0,0,1,207,161.51,64.23,64.23,0,0,0,203.07,105.58Z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Act</h3>
+            <p class="step-description">
+              Get a redlined contract, risk score & plain-English summary.
+              Export, share with your team, or send to counsel.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         DEMO SECTION
+    ======================================== -->
+    <section class="demo section" id="demo">
+      <div class="container">
+        <div class="text-center fade-in">
+          <p class="section-label">Interactive Demo</p>
+          <h2 class="section-title">See LegalOS in Action</h2>
+          <p class="section-subtitle">
+            Click any highlighted clause to see how we identify and explain
+            contract risks.
+          </p>
+        </div>
+
+        <div class="demo-widget fade-in">
+          <div class="demo-widget-header">
+            <span class="demo-widget-dot red"></span>
+            <span class="demo-widget-dot yellow"></span>
+            <span class="demo-widget-dot green"></span>
+            <span class="demo-widget-title"
+              >Services_Agreement_Draft_v2.pdf, LegalOS Analysis</span
+            >
+          </div>
+
+          <div class="demo-widget-body">
+            <div class="demo-contract-panel">
+              <h3 class="demo-contract-title">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"
+                  ></path>
+                </svg>
+                Contract Document
+              </h3>
+              <div class="demo-contract-text">
+                <p
+                  style="
+                    margin-bottom: 16px;
+                    font-weight: 600;
+                    color: var(--color-primary);
+                  "
+                >
+                  PROFESSIONAL SERVICES AGREEMENT
+                </p>
+
+                <p style="margin-bottom: 12px">
+                  This Professional Services Agreement ("Agreement") is entered
+                  into as of April 2, 2026, by and between Apex Technologies
+                  LLC ("Client") and Vendor Solutions Inc. ("Provider").
+                </p>
+
+                <p style="margin-bottom: 8px; font-weight: 600">
+                  1. SCOPE OF SERVICES
+                </p>
+                <p style="margin-bottom: 12px">
+                  Provider agrees to deliver consulting services as outlined in
+                  Exhibit A, including but not limited to software development,
+                  system integration, and technical support.
+                </p>
+
+                <p style="margin-bottom: 8px; font-weight: 600">
+                  2. COMPENSATION
+                </p>
+                <div class="demo-clause medium-risk" data-clause="payment">
+                  <p>
+                    Client shall pay Provider within
+                    <strong>sixty (60) days</strong> of receipt of invoice. Late
+                    payments shall accrue interest at a rate of 1.5% per month.
+                  </p>
+                  <span class="demo-clause-label medium-risk">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"
+                      ></path>
+                    </svg>
+                    Medium Risk - Click to review
+                  </span>
+                </div>
+
+                <p
+                  style="margin-bottom: 8px; font-weight: 600; margin-top: 16px"
+                >
+                  3. LIABILITY
+                </p>
+                <div class="demo-clause high-risk" data-clause="liability">
+                  <p>
+                    Provider shall be liable for
+                    <strong
+                      >all direct, indirect, incidental, and consequential
+                      damages</strong
+                    >
+                    arising from performance of services under this Agreement,
+                    without limitation.
+                  </p>
+                  <span class="demo-clause-label high-risk">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"
+                      ></path>
+                    </svg>
+                    High Risk - Click to review
+                  </span>
+                </div>
+
+                <p
+                  style="margin-bottom: 8px; font-weight: 600; margin-top: 16px"
+                >
+                  4. CONFIDENTIALITY
+                </p>
+                <div class="demo-clause low-risk" data-clause="confidentiality">
+                  <p>
+                    Both parties agree to maintain the confidentiality of all
+                    proprietary information exchanged during the term of this
+                    Agreement and for a period of
+                    <strong>five (5) years</strong> thereafter.
+                  </p>
+                  <span class="demo-clause-label low-risk">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"
+                      ></path>
+                    </svg>
+                    Compliant - Click to review
+                  </span>
+                </div>
+
+                <p
+                  style="margin-bottom: 8px; font-weight: 600; margin-top: 16px"
+                >
+                  5. TERMINATION
+                </p>
+                <div class="demo-clause high-risk" data-clause="termination">
+                  <p>
+                    Client may terminate this Agreement at any time
+                    <strong>without cause and without notice</strong>. Upon
+                    termination, all fees for services rendered shall become
+                    immediately due.
+                  </p>
+                  <span class="demo-clause-label high-risk">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"
+                      ></path>
+                    </svg>
+                    High Risk - Click to review
+                  </span>
+                </div>
+
+                <p
+                  style="margin-bottom: 8px; font-weight: 600; margin-top: 16px"
+                >
+                  6. INTELLECTUAL PROPERTY
+                </p>
+                <div class="demo-clause medium-risk" data-clause="ip">
+                  <p>
+                    All work product, including code, documentation, and
+                    deliverables, shall become the
+                    <strong>exclusive property of Client</strong> upon creation,
+                    including all moral rights.
+                  </p>
+                  <span class="demo-clause-label medium-risk">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"
+                      ></path>
+                    </svg>
+                    Medium Risk - Click to review
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-report-panel">
+              <h3 class="demo-report-title">Risk Analysis</h3>
+
+              <div class="demo-risk-score">
+                <div>
+                  <div class="demo-risk-score-value">7.2/10</div>
+                  <div class="demo-risk-score-label">Overall Risk</div>
+                </div>
+                <div class="demo-risk-score-bar">
+                  <div class="demo-risk-score-fill"></div>
+                </div>
+              </div>
+
+              <div class="demo-flagged-clauses">
+                <p class="demo-flagged-title">Flagged Issues (5)</p>
+
+                <div class="demo-flagged-item">
+                  <span class="demo-flagged-icon">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      fill="#ef4444"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div class="demo-flagged-text">
+                    <strong>Unlimited Liability</strong>
+                    <span>No cap on damages - HIGH RISK</span>
+                  </div>
+                </div>
+
+                <div class="demo-flagged-item">
+                  <span class="demo-flagged-icon">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      fill="#ef4444"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div class="demo-flagged-text">
+                    <strong>Termination Without Notice</strong>
+                    <span>Client can exit anytime - HIGH RISK</span>
+                  </div>
+                </div>
+
+                <div class="demo-flagged-item">
+                  <span class="demo-flagged-icon">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      fill="#f59e0b"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div class="demo-flagged-text">
+                    <strong>Net-60 Payment Terms</strong>
+                    <span>Violates your Playbook (Net-30) - MEDIUM</span>
+                  </div>
+                </div>
+
+                <div class="demo-flagged-item">
+                  <span class="demo-flagged-icon">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      fill="#f59e0b"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div class="demo-flagged-text">
+                    <strong>IP Assignment</strong>
+                    <span>Includes moral rights - MEDIUM</span>
+                  </div>
+                </div>
+
+                <div class="demo-flagged-item">
+                  <span class="demo-flagged-icon">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      fill="#10b981"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div class="demo-flagged-text">
+                    <strong>Confidentiality Clause</strong>
+                    <span>Standard 5-year term - COMPLIANT</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Selected clause details -->
+              <div class="demo-selected-clause" id="clause-liability">
+                <div class="demo-selected-header">
+                  <span class="demo-selected-badge high-risk">HIGH RISK</span>
+                  <span class="demo-selected-title">Unlimited Liability</span>
+                </div>
+                <p class="demo-selected-explanation">
+                  This clause exposes you to unlimited financial liability for
+                  any damages, including indirect and consequential losses.
+                  Standard practice is to cap liability at the contract value or
+                  a multiple thereof.
+                </p>
+                <div class="demo-rewrite">
+                  <p class="demo-rewrite-label">Suggested Rewrite</p>
+                  <p class="demo-rewrite-before">
+                    "...all direct, indirect, incidental, and consequential
+                    damages... without limitation."
+                  </p>
+                  <p class="demo-rewrite-after">
+                    "...direct damages only, not to exceed the total fees paid
+                    under this Agreement in the twelve (12) months preceding the
+                    claim."
+                  </p>
+                </div>
+              </div>
+
+              <div class="demo-selected-clause" id="clause-payment">
+                <div class="demo-selected-header">
+                  <span class="demo-selected-badge medium-risk"
+                    >MEDIUM RISK</span
+                  >
+                  <span class="demo-selected-title">Net-60 Payment Terms</span>
+                </div>
+                <p class="demo-selected-explanation">
+                  Your Company Playbook specifies Net-30 payment terms as
+                  standard. Net-60 extends your cash flow cycle by 30 days,
+                  impacting working capital.
+                </p>
+                <div class="demo-rewrite">
+                  <p class="demo-rewrite-label">Suggested Rewrite</p>
+                  <p class="demo-rewrite-before">
+                    "Client shall pay Provider within sixty (60) days of receipt
+                    of invoice."
+                  </p>
+                  <p class="demo-rewrite-after">
+                    "Client shall pay Provider within thirty (30) days of
+                    receipt of invoice."
+                  </p>
+                </div>
+              </div>
+
+              <div class="demo-selected-clause" id="clause-confidentiality">
+                <div class="demo-selected-header">
+                  <span class="demo-selected-badge low-risk">COMPLIANT</span>
+                  <span class="demo-selected-title"
+                    >Confidentiality Clause</span
+                  >
+                </div>
+                <p class="demo-selected-explanation">
+                  This clause meets your Company Playbook requirements. The
+                  5-year confidentiality period is standard for commercial
+                  agreements in the GCC region.
+                </p>
+                <div class="demo-rewrite">
+                  <p class="demo-rewrite-label">Status</p>
+                  <p class="demo-rewrite-after">
+                    No changes recommended. Clause is compliant with your
+                    standards.
+                  </p>
+                </div>
+              </div>
+
+              <div class="demo-selected-clause" id="clause-termination">
+                <div class="demo-selected-header">
+                  <span class="demo-selected-badge high-risk">HIGH RISK</span>
+                  <span class="demo-selected-title"
+                    >Termination Without Notice</span
+                  >
+                </div>
+                <p class="demo-selected-explanation">
+                  This clause allows the client to terminate immediately without
+                  cause, leaving you with potential losses for allocated
+                  resources and opportunity costs.
+                </p>
+                <div class="demo-rewrite">
+                  <p class="demo-rewrite-label">Suggested Rewrite</p>
+                  <p class="demo-rewrite-before">
+                    "Client may terminate this Agreement at any time without
+                    cause and without notice."
+                  </p>
+                  <p class="demo-rewrite-after">
+                    "Either party may terminate this Agreement with thirty (30)
+                    days written notice. Upon termination without cause, Client
+                    shall pay for all work completed plus reasonable wind-down
+                    costs."
+                  </p>
+                </div>
+              </div>
+
+              <div class="demo-selected-clause" id="clause-ip">
+                <div class="demo-selected-header">
+                  <span class="demo-selected-badge medium-risk"
+                    >MEDIUM RISK</span
+                  >
+                  <span class="demo-selected-title">IP Assignment</span>
+                </div>
+                <p class="demo-selected-explanation">
+                  Assignment of moral rights is unusual and may not be
+                  enforceable in some GCC jurisdictions. Consider retaining
+                  moral rights while assigning economic rights.
+                </p>
+                <div class="demo-rewrite">
+                  <p class="demo-rewrite-label">Suggested Rewrite</p>
+                  <p class="demo-rewrite-before">
+                    "...shall become the exclusive property of Client upon
+                    creation, including all moral rights."
+                  </p>
+                  <p class="demo-rewrite-after">
+                    "...shall become the exclusive property of Client upon
+                    creation. Provider retains moral rights but agrees not to
+                    exercise them in a manner that conflicts with Client's use."
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-cta">
+            <a href="#final-cta" class="btn btn-primary btn-lg"
+              >Try With Your Own Contract
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#020d07" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80A8,8,0,0,1,88,208V48a8,8,0,0,1,13.66-5.66l80,80A8,8,0,0,1,181.66,133.66Z"></path></svg></path></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         BENCHMARK SECTION
+    ======================================== -->
+    <section class="benchmark section">
+      <div class="container">
+        <div class="text-center fade-in">
+          <p class="section-label">The Legal Turing Test</p>
+          <h2 class="section-title">
+            We tested LegalOS against a real lawyer.
+          </h2>
+          <p class="section-subtitle">
+            Here's what happened when we put AI against human counsel on
+            identical contract reviews.
+          </p>
+        </div>
+
+        <div class="benchmark-card fade-in">
+          <div class="problem-table-wrapper">
+            <table class="benchmark-table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Human Lawyer</th>
+                  <th>LegalOS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>50-page NDA Review</td>
+                  <td>4 hours</td>
+                  <td class="winner">38 seconds</td>
+                </tr>
+                <tr>
+                  <td>Risk Clauses Identified</td>
+                  <td>11/14</td>
+                  <td class="winner">13/14</td>
+                </tr>
+                <tr>
+                  <td>Cost</td>
+                  <td>$1,200</td>
+                  <td class="winner">$0 (included)</td>
+                </tr>
+                <tr>
+                  <td>Available 24/7</td>
+                  <td>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#ef4444"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  </td>
+                  <td class="winner">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      fill="#10b981"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M243.31,90.91l-128.4,128.4a16,16,0,0,1-22.62,0l-71.62-72a16,16,0,0,1,0-22.61l20-20a16,16,0,0,1,22.58,0L104,144.22l96.76-95.57a16,16,0,0,1,22.59,0l19.95,19.54A16,16,0,0,1,243.31,90.91Z"
+                      ></path>
+                    </svg>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Knows GCC Law</td>
+                  <td>Depends</td>
+                  <td class="winner">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      fill="#10b981"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M243.31,90.91l-128.4,128.4a16,16,0,0,1-22.62,0l-71.62-72a16,16,0,0,1,0-22.61l20-20a16,16,0,0,1,22.58,0L104,144.22l96.76-95.57a16,16,0,0,1,22.59,0l19.95,19.54A16,16,0,0,1,243.31,90.91Z"
+                      ></path>
+                    </svg>
+                    Built-in
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="benchmark-footnote">
+            Based on internal testing with a 50-page technology NDA. LegalOS is
+            an AI assistant, not a substitute for qualified legal advice on
+            complex matters.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         FEATURES GRID
+    ======================================== -->
+    <section class="features section">
+      <div class="container">
+        <div class="text-center fade-in">
+          <p class="section-label">Core Modules</p>
+          <h2 class="section-title">Three Tools. One Platform.</h2>
+          <p class="section-subtitle">
+            Everything you need to manage legal operations without a legal
+            department.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card fade-in">
+            <div class="feature-icon">📄</div>
+            <h3 class="feature-title">Contract Auditor</h3>
+            <p class="feature-description">
+              Upload any PDF. Get clause-by-clause risk scoring, redline
+              suggestions, and missing clause detection in seconds. Supports
+              English and Arabic contracts.
+              
+            </p>
+          </div>
+
+          <div class="feature-card fade-in">
+            <div class="feature-icon">🎙️</div>
+            <h3 class="feature-title">Minute Taker</h3>
+            <p class="feature-description">
+              Upload a meeting recording or transcript. LegalOS identifies
+              resolutions, action items, and votes. exports a formatted board
+              minutes PDF instantly.
+            </p>
+          </div>
+
+          <div class="feature-card fade-in">
+            <div class="feature-icon">⚖️</div>
+            <h3 class="feature-title">Company Playbook</h3>
+            <p class="feature-description">
+              Define your company's non-negotiables (e.g., "reject Net-60
+              terms", "require liability caps"). Every contract is automatically
+              checked against your rules.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         PRICING
+    ======================================== -->
+    <section class="pricing section" id="pricing">
+      <div class="container">
+        <div class="text-center fade-in">
+          <p class="section-label">Pricing</p>
+          <h2 class="section-title">Simple, Transparent Pricing</h2>
+          <p class="section-subtitle">
+            Start free. Scale as you grow. Cancel anytime.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card fade-in">
+            <h3 class="pricing-name">Starter</h3>
+            <p class="pricing-tagline">For freelancers & solo founders</p>
+            <div class="pricing-price">
+              <span class="pricing-amount">$49</span>
+              <span class="pricing-period">/month</span>
+            </div>
+            <div class="pricing-features">
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>5 contract reviews/mo</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Board minutes (2/mo)</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Email support</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>GCC law coverage</span>
+              </div>
+            </div>
+            <button class="btn btn-ghost">Start Free Trial</button>
+          </div>
+
+          <div class="pricing-card popular fade-in">
+            <span class="pricing-badge">Most Popular</span>
+            <h3 class="pricing-name">Professional</h3>
+            <p class="pricing-tagline">For SMEs & growing teams</p>
+            <div class="pricing-price">
+              <span class="pricing-amount">$199</span>
+              <span class="pricing-period">/month</span>
+            </div>
+            <div class="pricing-features">
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Unlimited contracts</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Unlimited minutes</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Company Playbook</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Priority support</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Team collaboration</span>
+              </div>
+            </div>
+            <button class="btn btn-primary">Start Free Trial</button>
+          </div>
+
+          <div class="pricing-card fade-in">
+            <h3 class="pricing-name">Enterprise</h3>
+            <p class="pricing-tagline">For GCs & large organizations</p>
+            <div class="pricing-price">
+              <span class="pricing-amount">Custom</span>
+              <span class="pricing-period"></span>
+            </div>
+            <div class="pricing-features">
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Everything in Professional</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>API access</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Custom jurisdiction rules</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>Dedicated onboarding</span>
+              </div>
+              <div class="pricing-feature">
+                <span class="pricing-feature-icon">✓</span>
+                <span>SLA guarantee</span>
+              </div>
+            </div>
+            <button class="btn btn-ghost">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         FOUNDER SECTION
+    ======================================== -->
+    <section class="founder section" id="about">
+      <div class="container">
+        <div class="text-center fade-in">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">Built in Qatar. For the GCC.</h2>
+        </div>
+
+        <div class="founder-content fade-in">
+          <div class="founder-text">
+            <p>
+              Most legal AI tools are built for US law. They're full of
+              references to Delaware incorporations and SEC filings that simply
+              don't apply here.
+            </p>
+            <p style="margin-top: 16px">
+              LegalOS is designed from the ground up for
+              <strong style="color: white">Qatar Commercial Law</strong>,
+              <strong style="color: white">UAE Free Zone regulations</strong>,
+              and
+              <strong style="color: white">Saudi Vision 2030</strong> compliance
+              requirements.
+            </p>
+            <p style="margin-top: 16px">
+              We've trained our models on thousands of GCC contracts, regulatory
+              frameworks, and local business practices, because your legal
+              assistant should understand your market.
+            </p>
+          </div>
+
+          <div class="founder-card">
+            <div class="founder-logo">
+              <img src="Assets/logo.png" alt="LegalOS Logo" />
+            </div>
+            <h4 class="founder-name">The LegalOS Team</h4>
+            <p class="founder-location">Doha, Qatar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         FINAL CTA
+    ======================================== -->
+    <section class="final-cta" id="final-cta">
+      <div class="container">
+        <div class="final-cta-content fade-in">
+          <h2 class="final-cta-headline">
+            Your first contract review is free.
+          </h2>
+          <p class="final-cta-subheadline">
+            No credit card. No legal jargon. Just answers.
+          </p>
+          <button class="btn btn-secondary btn-lg" id="uploadCta">
+            Upload Your First Contract <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#ebfff4" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80A8,8,0,0,1,88,208V48a8,8,0,0,1,13.66-5.66l80,80A8,8,0,0,1,181.66,133.66Z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="footer-logo">LegalOS<span class="dot"></span></div>
+            <p class="footer-tagline">
+              AI-powered legal clarity for the modern business. Built for SMEs
+              and startups in the GCC.
+            </p>
+          </div>
+
+          <div class="footer-links-section">
+            <h4 class="footer-links-title">Product</h4>
+            <div class="footer-links">
+              <a href="#product">Features</a>
+              <a href="#pricing">Pricing</a>
+              <a href="#demo">Demo</a>
+            </div>
+          </div>
+
+          <div class="footer-links-section">
+            <h4 class="footer-links-title">Legal</h4>
+            <div class="footer-links">
+              <a href="privacy.html">Privacy Policy</a>
+              <a href="terms.html">Terms of Service</a>
+              <a href="#">Contact</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-disclaimer">
+            LegalOS is an AI legal assistant. It should not be relied upon as a
+            substitute for consultation with qualified legal professionals on
+            complex matters without reliable human confirmation.
+          </p>
+          <p class="footer-copyright">© 2026 LegalOS. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========================================
+         EMAIL CAPTURE MODAL
+    ======================================== -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal">
+        <button class="modal-close" id="modalClose">×</button>
+
+        <div class="modal-form-content" id="modalFormContent">
+          <h3 class="modal-title">Request Early Access</h3>
+          <p class="modal-subtitle">
+            Get priority access to LegalOS before the public launch.
+          </p>
+
+          <form class="modal-form" id="earlyAccessForm">
+            <input
+              type="email"
+              class="modal-input"
+              placeholder="Your work email"
+              required
+              id="emailInput"
+            />
+            <button type="submit" class="btn btn-primary modal-submit">
+              Join the Waitlist <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#020d07" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80A8,8,0,0,1,88,208V48a8,8,0,0,1,13.66-5.66l80,80A8,8,0,0,1,181.66,133.66Z"></path></svg></path></svg
+            >
+            </button>
+          </form>
+
+          <p class="modal-note">
+            We'll never share your email. Unsubscribe anytime.
+          </p>
+        </div>
+
+        <div class="modal-success" id="modalSuccess">
+          <div class="modal-success-icon">✓</div>
+          <h3 class="modal-success-title">You're on the list!</h3>
+          <p class="modal-success-text">
+            We'll be in touch soon with your early access invite.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+    <script>
+      // ========================================
+      // TYPEWRITER EFFECT
+      // ========================================
+      const typewriterElement = document.getElementById("typewriter");
+      const headlines = [
+        "Your AI General Counsel. Minus the $400K salary.",
+        "Upload a contract. Get a full risk report in 30 seconds.",
+        "Legal clarity, without a legal team.",
+      ];
+
+      let headlineIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let typingSpeed = 50;
+
+      function typeWriter() {
+        const currentHeadline = headlines[headlineIndex];
+
+        if (isDeleting) {
+          typewriterElement.textContent = currentHeadline.substring(
+            0,
+            charIndex - 1,
+          );
+          charIndex--;
+          typingSpeed = 30;
+        } else {
+          typewriterElement.textContent = currentHeadline.substring(
+            0,
+            charIndex + 1,
+          );
+          charIndex++;
+          typingSpeed = 50;
+        }
+
+        if (!isDeleting && charIndex === currentHeadline.length) {
+          isDeleting = true;
+          typingSpeed = 2000; // Pause at end
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          headlineIndex = (headlineIndex + 1) % headlines.length;
+          typingSpeed = 500; // Pause before next headline
+        }
+
+        setTimeout(typeWriter, typingSpeed);
+      }
+
+      // Start typewriter
+      typeWriter();
+
+      // ========================================
+      // INTERSECTION OBSERVER FOR FADE-IN
+      // ========================================
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // ========================================
+      // MOBILE MENU
+      // ========================================
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const mobileMenuLinks = mobileMenu.querySelectorAll("a");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        mobileMenu.classList.toggle("active");
+        document.body.style.overflow = mobileMenu.classList.contains("active")
+          ? "hidden"
+          : "";
+      });
+
+      mobileMenuLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("active");
+          mobileMenu.classList.remove("active");
+          document.body.style.overflow = "";
+        });
+      });
+
+      // ========================================
+      // SMOOTH SCROLL
+      // ========================================
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const navbarHeight = document.getElementById("navbar").offsetHeight;
+            const targetPosition =
+              target.getBoundingClientRect().top +
+              window.pageYOffset -
+              navbarHeight;
+            window.scrollTo({
+              top: targetPosition,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // ========================================
+      // DEMO WIDGET INTERACTIVITY
+      // ========================================
+      const demoClauses = document.querySelectorAll(".demo-clause");
+      const clauseDetails = document.querySelectorAll(".demo-selected-clause");
+
+      demoClauses.forEach((clause) => {
+        clause.addEventListener("click", () => {
+          // Remove active state from all clauses
+          demoClauses.forEach((c) => c.classList.remove("active"));
+          // Add active state to clicked clause
+          clause.classList.add("active");
+
+          // Hide all clause details
+          clauseDetails.forEach((detail) => detail.classList.remove("active"));
+
+          // Show the corresponding clause detail
+          const clauseId = clause.getAttribute("data-clause");
+          const targetDetail = document.getElementById(`clause-${clauseId}`);
+          if (targetDetail) {
+            targetDetail.classList.add("active");
+          }
+        });
+      });
+
+      // Show first clause detail by default
+      if (clauseDetails.length > 0) {
+        clauseDetails[0].classList.add("active");
+      }
+      if (demoClauses.length > 0) {
+        demoClauses[0].classList.add("active");
+      }
+
+      // ========================================
+      // MODAL FUNCTIONALITY
+      // ========================================
+      const modal = document.getElementById("modal");
+      const modalClose = document.getElementById("modalClose");
+      const modalFormContent = document.getElementById("modalFormContent");
+      const modalSuccess = document.getElementById("modalSuccess");
+      const earlyAccessForm = document.getElementById("earlyAccessForm");
+
+      // All buttons that open the modal
+      const modalTriggers = [
+        document.getElementById("navCta"),
+        document.getElementById("mobileCta"),
+        document.getElementById("talkToFounder"),
+        document.getElementById("uploadCta"),
+      ];
+
+      // Also add pricing buttons
+      document.querySelectorAll(".pricing-card .btn").forEach((btn) => {
+        modalTriggers.push(btn);
+      });
+
+      function openModal() {
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+        // Reset form after close animation
+        setTimeout(() => {
+          modalFormContent.classList.remove("hidden");
+          modalSuccess.classList.remove("active");
+          earlyAccessForm.reset();
+        }, 200);
+      }
+
+      modalTriggers.forEach((trigger) => {
+        if (trigger) {
+          trigger.addEventListener("click", (e) => {
+            e.preventDefault();
+            openModal();
+          });
+        }
+      });
+
+      modalClose.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("active")) {
+          closeModal();
+        }
+      });
+
+      earlyAccessForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        // Simulate form submission
+        modalFormContent.classList.add("hidden");
+        modalSuccess.classList.add("active");
+
+        // Auto-close after 3 seconds
+        setTimeout(closeModal, 3000);
+      });
+
+      // ========================================
+      // NAVBAR SCROLL EFFECT
+      // ========================================
+      let lastScroll = 0;
+      const navbar = document.getElementById("navbar");
+
+      window.addEventListener("scroll", () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+          navbar.style.boxShadow = "var(--shadow-md)";
+        } else {
+          navbar.style.boxShadow = "none";
+        }
+
+        lastScroll = currentScroll;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="LegalOS Privacy Policy - Learn how we collect, use, and protect your data."
+    />
+    <title>Privacy Policy - LegalOS</title>
+    <link rel="icon" type="image/png" href="Assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-primary: #0f1c2e;
+        --color-gold: #c9a84c;
+        --color-white: #ffffff;
+        --color-light-grey: #f4f6f9;
+        --color-text: #1a1a1a;
+        --color-text-muted: #6b7280;
+        --color-border: #e5e7eb;
+        --font-family: "Playfair Display", Georgia, serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-family);
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--color-text);
+        background-color: var(--color-white);
+      }
+
+      a {
+        color: var(--color-gold);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Navbar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .navbar-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+      }
+
+      .navbar-logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--color-primary);
+        text-decoration: none;
+      }
+
+      .navbar-logo .dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--color-gold);
+        border-radius: 50%;
+        margin-left: 2px;
+      }
+
+      .navbar-back {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-text-muted);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .navbar-back:hover {
+        color: var(--color-primary);
+        text-decoration: none;
+      }
+
+      /* Main Content */
+      .legal-page {
+        padding-top: 120px;
+        padding-bottom: 80px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .legal-header {
+        margin-bottom: 3rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .legal-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--color-primary);
+        margin-bottom: 1rem;
+      }
+
+      .legal-meta {
+        font-size: 0.875rem;
+        color: var(--color-text-muted);
+      }
+
+      .legal-content h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-primary);
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .legal-content h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--color-primary);
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .legal-content p {
+        margin-bottom: 1rem;
+        color: var(--color-text);
+      }
+
+      .legal-content ul,
+      .legal-content ol {
+        margin-bottom: 1rem;
+        padding-left: 1.5rem;
+      }
+
+      .legal-content li {
+        margin-bottom: 0.5rem;
+        color: var(--color-text);
+      }
+
+      .legal-content ul li {
+        list-style-type: disc;
+      }
+
+      .legal-content ol li {
+        list-style-type: decimal;
+      }
+
+      .highlight-box {
+        background: var(--color-light-grey);
+
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        border-radius: 0 0.5rem 0.5rem 0;
+      }
+
+      .highlight-box p {
+        margin-bottom: 0;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--color-primary);
+        color: var(--color-white);
+        padding: 3rem 0 2rem;
+      }
+
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .footer-inner {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+      }
+
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
+
+      .footer-logo .dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--color-gold);
+        border-radius: 50%;
+        margin-left: 2px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .footer-links a {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .footer-links a:hover {
+        color: var(--color-white);
+      }
+
+      .footer-copyright {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">
+          LegalOS<span class="dot"></span>
+        </a>
+        <a href="index.html" class="navbar-back">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            viewBox="0 0 256 256"
+          >
+            <path
+              d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"
+            ></path>
+          </svg>
+          Back to Home
+        </a>
+      </div>
+    </nav>
+
+    <main class="legal-page">
+      <div class="container">
+        <header class="legal-header">
+          <h1 class="legal-title">Privacy Policy</h1>
+          <p class="legal-meta">Last updated: April 2, 2026</p>
+        </header>
+
+        <div class="legal-content">
+          <div class="highlight-box">
+            <p>
+              <strong>Summary:</strong> We collect only what we need to provide
+              our service. We never sell your data. Your documents are encrypted
+              and processed securely. You can delete your data at any time.
+            </p>
+          </div>
+
+          <h2>1. Introduction</h2>
+          <p>
+            LegalOS ("we," "our," or "us") is committed to protecting your
+            privacy. This Privacy Policy explains how we collect, use, disclose,
+            and safeguard your information when you use our AI-powered legal
+            platform.
+          </p>
+          <p>
+            This policy applies to all users of LegalOS services, including our
+            web application, API, and related services. By using LegalOS, you
+            agree to the collection and use of information in accordance with
+            this policy.
+          </p>
+
+          <h2>2. Information We Collect</h2>
+
+          <h3>2.1 Information You Provide</h3>
+          <ul>
+            <li>
+              <strong>Account Information:</strong> Name, email address, company
+              name, and billing information when you create an account.
+            </li>
+            <li>
+              <strong>Documents:</strong> Contracts, agreements, meeting
+              transcripts, and other documents you upload for analysis.
+            </li>
+            <li>
+              <strong>Company Playbook:</strong> Business rules and preferences
+              you configure for contract review.
+            </li>
+            <li>
+              <strong>Communications:</strong> Messages you send to our support
+              team or through our platform.
+            </li>
+          </ul>
+
+          <h3>2.2 Information Collected Automatically</h3>
+          <ul>
+            <li>
+              <strong>Usage Data:</strong> Information about how you interact
+              with our service, including features used, documents analyzed, and
+              time spent.
+            </li>
+            <li>
+              <strong>Device Information:</strong> Browser type, operating
+              system, IP address, and device identifiers.
+            </li>
+            <li>
+              <strong>Log Data:</strong> Server logs that record requests made
+              to our service.
+            </li>
+          </ul>
+
+          <h2>3. How We Use Your Information</h2>
+          <p>We use the information we collect to:</p>
+          <ul>
+            <li>
+              Provide, maintain, and improve our AI legal analysis services
+            </li>
+            <li>
+              Process and analyze your documents according to your instructions
+            </li>
+            <li>Apply your Company Playbook rules to contract reviews</li>
+            <li>Send you service-related communications and updates</li>
+            <li>Respond to your inquiries and provide customer support</li>
+            <li>Ensure the security and integrity of our platform</li>
+            <li>Comply with legal obligations</li>
+          </ul>
+
+          <h2>4. Document Processing and AI</h2>
+          <div class="highlight-box">
+            <p>
+              <strong>Important:</strong> Your documents are processed by our AI
+              systems solely to provide you with analysis and recommendations.
+              We do not use your documents to train our AI models without your
+              explicit consent.
+            </p>
+          </div>
+          <p>When you upload a document:</p>
+          <ul>
+            <li>
+              It is encrypted in transit and at rest using AES-256 encryption
+            </li>
+            <li>
+              It is processed by our AI system to generate risk analysis and
+              recommendations
+            </li>
+            <li>
+              The original document and analysis results are stored in your
+              secure account
+            </li>
+            <li>You can delete documents and associated data at any time</li>
+          </ul>
+
+          <h2>5. Data Sharing and Disclosure</h2>
+          <p>
+            We do not sell your personal information or documents. We may share
+            information only in the following circumstances:
+          </p>
+          <ul>
+            <li>
+              <strong>Service Providers:</strong> With trusted third-party
+              vendors who help us operate our service (cloud hosting, payment
+              processing), bound by confidentiality agreements.
+            </li>
+            <li>
+              <strong>Legal Requirements:</strong> When required by law, court
+              order, or governmental authority.
+            </li>
+            <li>
+              <strong>Business Transfers:</strong> In connection with a merger,
+              acquisition, or sale of assets, with notice to you.
+            </li>
+            <li>
+              <strong>With Your Consent:</strong> When you explicitly authorize
+              us to share information.
+            </li>
+          </ul>
+
+          <h2>6. Data Security</h2>
+          <p>
+            We implement industry-standard security measures to protect your
+            information:
+          </p>
+          <ul>
+            <li>TLS 1.3 encryption for all data in transit</li>
+            <li>AES-256 encryption for data at rest</li>
+            <li>Regular security audits and penetration testing</li>
+            <li>Access controls and authentication requirements</li>
+            <li>Employee training on data protection</li>
+          </ul>
+
+          <h2>7. Data Retention</h2>
+          <p>
+            We retain your information for as long as your account is active or
+            as needed to provide services. You can request deletion of your
+            account and associated data at any time by contacting us at
+            privacy@legalos.ai.
+          </p>
+          <p>After account deletion:</p>
+          <ul>
+            <li>
+              Your documents and analysis results are permanently deleted within
+              30 days
+            </li>
+            <li>Backup copies are purged within 90 days</li>
+            <li>We may retain anonymized, aggregated data for analytics</li>
+          </ul>
+
+          <h2>8. Your Rights</h2>
+          <p>Depending on your location, you may have the following rights:</p>
+          <ul>
+            <li>
+              <strong>Access:</strong> Request a copy of the personal
+              information we hold about you
+            </li>
+            <li>
+              <strong>Correction:</strong> Request correction of inaccurate
+              information
+            </li>
+            <li>
+              <strong>Deletion:</strong> Request deletion of your personal
+              information
+            </li>
+            <li>
+              <strong>Portability:</strong> Request your data in a
+              machine-readable format
+            </li>
+            <li>
+              <strong>Objection:</strong> Object to certain processing of your
+              information
+            </li>
+          </ul>
+          <p>To exercise these rights, contact us at privacy@legalos.ai.</p>
+
+          <h2>9. International Data Transfers</h2>
+          <p>
+            LegalOS is headquartered in Qatar. If you are accessing our services
+            from outside the GCC region, your information may be transferred to
+            and processed in countries with different data protection laws. We
+            implement appropriate safeguards, including standard contractual
+            clauses, to protect your information during such transfers.
+          </p>
+
+          <h2>10. Children's Privacy</h2>
+          <p>
+            LegalOS is not intended for use by individuals under the age of 18.
+            We do not knowingly collect personal information from children. If
+            we become aware that we have collected information from a child, we
+            will take steps to delete it.
+          </p>
+
+          <h2>11. Changes to This Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time. We will notify
+            you of any material changes by posting the new policy on this page
+            and updating the "Last updated" date. We encourage you to review
+            this policy periodically.
+          </p>
+
+          <h2>12. Contact Us</h2>
+          <p>
+            If you have any questions about this Privacy Policy or our data
+            practices, please contact us:
+          </p>
+          <ul>
+            <li><strong>Email:</strong> privacy@legalos.ai</li>
+            <li><strong>Address:</strong> LegalOS, Doha, Qatar</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-logo">LegalOS<span class="dot"></span></div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="index.html">Home</a>
+        </div>
+        <p class="footer-copyright">
+          &copy; 2025 LegalOS. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
